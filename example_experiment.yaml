@@ -1,0 +1,26 @@
+experiments:
+  - name: colon_grouped_with_instruction
+    inner:
+      prefix: "{name}: "
+    rules:
+      - match: "*"
+        mode: group
+
+      - match: "Narration"
+        mode: break
+        before: true
+        after: false
+        inject_before:
+          - role: system
+            content: "The next assistant turn may contain narration."
+
+  - name: score_alice_turns
+    inner:
+      prefix: "{name}: "
+    rules:
+      # All assistant turns grouped; Alice's turns are also measured in PPL
+      - match: "*"
+        mode: group
+      - match: "Alice"
+        mode: group
+        include_in_ppl: true
